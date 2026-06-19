@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ---- Design tokens (Tailwind v4 @theme) ---- */
+@theme {
+  --color-cream: #f7f1e7;
+  --color-cream-2: #efe5d4;
+  --color-ink: #2b2622;
+  --color-ink-soft: #6c625a;
+  --color-accent: #c8553d;
+  --color-accent-2: #e0a458;
+  --color-line: #e3d8c6;
+
+  --font-display: "Fraunces", ui-serif, serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-drift: drift 22s var(--ease-out-soft) infinite alternate;
+  --animate-pulse-ring: pulse-ring 2.6s var(--ease-out-soft) infinite;
+  --animate-rise: rise 0.8s var(--ease-out-soft) forwards;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(2.5vmax, 3vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(200, 85, 61, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 0.55rem rgba(200, 85, 61, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(200, 85, 61, 0);
+  }
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---- Base ---- */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Grain overlay for warmth/texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Staggered entrance, with reduced-motion respect */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  animation: var(--animate-rise);
+}
+.reveal:nth-child(1) { animation-delay: 0.05s; }
+.reveal:nth-child(2) { animation-delay: 0.15s; }
+.reveal:nth-child(3) { animation-delay: 0.25s; }
+.reveal:nth-child(4) { animation-delay: 0.35s; }
+.reveal:nth-child(5) { animation-delay: 0.45s; }
+.reveal:nth-child(6) { animation-delay: 0.55s; }
+.reveal:nth-child(7) { animation-delay: 0.65s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .blob,
+  .dot {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

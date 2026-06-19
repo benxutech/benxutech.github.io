@@ -1,4 +1,6 @@
 node_modules/
 dist/
 .*/
+# but keep the GitHub config (workflows, etc.)
+!.github/
 .DS_Store
